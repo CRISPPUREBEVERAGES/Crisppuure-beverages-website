@@ -40,6 +40,7 @@ export type Product = {
   slug: string;
   image: string;
   description: string;
+  alt?: string;
   badge?: string;
 };
 
@@ -49,6 +50,7 @@ export const products: Product[] = [
     slug: "1l",
     image: bottle1L,
     description: "Ideal for homes, offices, travel and everyday hydration.",
+    alt: "CRISPPURE 1 Litre packaged drinking water bottle",
     badge: "Flagship Size",
   },
   {
@@ -56,19 +58,21 @@ export const products: Product[] = [
     slug: "500ml",
     image: bottle500,
     description: "Convenient hydration for travel, work and everyday use.",
+    alt: "CRISPPURE 500 ml packaged drinking water bottle",
   },
   {
     size: "250 ml",
     slug: "250ml",
     image: bottle250,
-    description:
-      "Compact and convenient for events, hospitality and individual consumption.",
+    description: "Compact and convenient for events, hospitality and individual consumption.",
+    alt: "CRISPPURE 250 ml packaged drinking water bottle",
   },
   {
     size: "200 ml",
     slug: "200ml",
     image: bottle200,
     description: "Ideal for meetings, events, hospitality and quick refreshment.",
+    alt: "CRISPPURE 200 ml packaged drinking water bottle",
   },
 ];
 
@@ -78,18 +82,21 @@ export const extendedProducts: Product[] = [
     slug: "2l",
     image: bottle2L,
     description: "Generous hydration for family dining, long journeys and road trips.",
+    alt: "CRISPPURE 2 Litre packaged drinking water bottle",
   },
   {
     size: "5 Litre",
     slug: "5l",
     image: bottle5L,
     description: "Convenient bulk water container for homes, small offices and kitchens.",
+    alt: "CRISPPURE 5 Litre packaged drinking water bottle",
   },
   {
     size: "20 Litre Jar",
     slug: "20l",
     image: jar20L,
     description: "Commercial and residential dispenser jar for continuous refreshing supply.",
+    alt: "CRISPPURE 20 Litre packaged drinking water dispenser jar",
   },
 ];
 

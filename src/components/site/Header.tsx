@@ -34,7 +34,7 @@ export function Header() {
       >
         <LogoLockup imageClassName={cn("transition-all duration-300", scrolled ? "h-9" : "h-11")} />
 
-        <nav className="hidden items-center gap-1 lg:gap-1.5 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:gap-1.5 md:flex">
           {navLinks.map((item) => (
             <Link
               key={item.to}
@@ -78,7 +78,10 @@ export function Header() {
 
       {open && (
         <div className="border-t border-border bg-white shadow-lg md:hidden">
-          <nav className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
+          <nav
+            aria-label="Mobile navigation"
+            className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
+          >
             {navLinks.map((item) => (
               <Link
                 key={item.to}

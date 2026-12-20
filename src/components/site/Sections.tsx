@@ -37,12 +37,14 @@ export function SectionHeading({
   subtitle,
   align = "center",
   inverted = false,
+  as: HeadingTag = "h2",
 }: {
   eyebrow?: string | undefined;
   title: ReactNode;
   subtitle?: string | undefined;
   align?: "center" | "left" | undefined;
   inverted?: boolean | undefined;
+  as?: "h1" | "h2" | undefined;
 }) {
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
@@ -56,14 +58,14 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2
+      <HeadingTag
         className={cn(
           "mt-3 text-3xl font-black tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]",
           inverted ? "text-white" : "text-foreground",
         )}
       >
         {title}
-      </h2>
+      </HeadingTag>
       {subtitle && (
         <p
           className={cn(
@@ -141,9 +143,7 @@ export function Hero() {
 
           <div className="mt-10 flex items-center gap-2.5 rounded-2xl border border-primary/10 bg-white/80 px-4 py-2.5 shadow-sm backdrop-blur-sm">
             <ShieldCheck className="h-5 w-5 text-primary" />
-            <span className="text-sm font-bold text-primary">
-              {brand.trustStatement}
-            </span>
+            <span className="text-sm font-bold text-primary">{brand.trustStatement}</span>
           </div>
         </div>
 
@@ -199,15 +199,12 @@ export function Hero() {
           <div className="relative z-10 flex flex-col items-center">
             <img
               src={heroBottle}
-              alt="CRISPPURE 1 Litre Packaged Drinking Water Bottle"
+              alt="CRISPPURE 1 Litre packaged drinking water bottle"
               className="max-h-[520px] w-auto object-contain transition-transform duration-700 hover:scale-[1.03] drop-shadow-[0_25px_35px_rgba(20,70,160,0.22)] mix-blend-multiply"
               loading="eager"
             />
             {/* Soft bottle shadow underneath */}
-            <div
-              aria-hidden
-              className="mt-[-12px] h-6 w-52 rounded-full bg-primary/25 blur-md"
-            />
+            <div aria-hidden className="mt-[-12px] h-6 w-52 rounded-full bg-primary/25 blur-md" />
           </div>
         </div>
       </div>
@@ -305,14 +302,18 @@ export function ProductsSection({
   title = "Our Products",
   subtitle = "Refreshing hydration for every occasion.",
   showHeading = true,
+  cardHeadingAs,
   productList = products,
 }: {
   eyebrow?: string;
   title?: string;
   subtitle?: string;
   showHeading?: boolean;
+  cardHeadingAs?: "h2" | "h3";
   productList?: Product[];
 } = {}) {
+  const CardHeading = cardHeadingAs ?? (showHeading ? "h3" : "h2");
+
   return (
     <section className="relative overflow-hidden bg-sky-soft/60 py-20 lg:py-24">
       <WaterBackdrop />
@@ -341,7 +342,7 @@ export function ProductsSection({
                 />
                 <img
                   src={p.image}
-                  alt={`CRISPPURE ${p.size} packaged drinking water bottle`}
+                  alt={p.alt ?? `CRISPPURE ${p.size} packaged drinking water bottle`}
                   loading="lazy"
                   className="relative z-10 max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105 mix-blend-multiply"
                 />
@@ -350,7 +351,9 @@ export function ProductsSection({
               {/* Product Details */}
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-2xl font-black text-primary">{p.size}</h3>
+                  <CardHeading className="font-display text-2xl font-black text-primary">
+                    {p.size}
+                  </CardHeading>
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Bottle
                   </span>
@@ -537,7 +540,7 @@ export function ManufacturingSection() {
                   <Icon className="h-5 w-5" />
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-foreground">{title}</h4>
+                  <h3 className="text-sm font-bold text-foreground">{title}</h3>
                   <p className="mt-0.5 text-xs text-muted-foreground">{desc}</p>
                 </div>
               </li>
@@ -588,12 +591,24 @@ export function ManufacturingSection() {
 
 const audiences = [
   { icon: ShoppingBag, title: "Retail Stores", desc: "Supermarkets, grocery & convenience stores" },
-  { icon: Hotel, title: "Hotels & Restaurants", desc: "Fine dining, cafes, guest rooms & banquet dining" },
+  {
+    icon: Hotel,
+    title: "Hotels & Restaurants",
+    desc: "Fine dining, cafes, guest rooms & banquet dining",
+  },
   { icon: Building2, title: "Offices", desc: "Daily corporate desks, pantries & boardrooms" },
-  { icon: CalendarHeart, title: "Events & Functions", desc: "Weddings, exhibitions & cultural gatherings" },
+  {
+    icon: CalendarHeart,
+    title: "Events & Functions",
+    desc: "Weddings, exhibitions & cultural gatherings",
+  },
   { icon: ChefHat, title: "Catering", desc: "Outdoor catering, celebrations & buffet setups" },
   { icon: Plane, title: "Travel & Hospitality", desc: "Transit lounges, tours, coaches & resorts" },
-  { icon: Briefcase, title: "Corporate Requirements", desc: "Annual general meetings, seminars & bulk orders" },
+  {
+    icon: Briefcase,
+    title: "Corporate Requirements",
+    desc: "Annual general meetings, seminars & bulk orders",
+  },
   { icon: Truck, title: "Distributors", desc: "Wholesale & regional distribution networks" },
 ];
 
@@ -820,11 +835,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-gradient-to-b from-[#f2f8fc] to-white py-16 lg:py-20">
       <WaterBackdrop />
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow={eyebrow}
-          title={<h1 className="contents">{title}</h1>}
-          subtitle={subtitle}
-        />
+        <SectionHeading as="h1" eyebrow={eyebrow} title={title} subtitle={subtitle} />
       </div>
     </section>
   );

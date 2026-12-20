@@ -1,19 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AboutSection, CtaSection, PageHero, WhyChooseSection } from "@/components/site/Sections";
 
-const title = "About Us | CRISPPURE BEVERAGES";
+import { buildPageHead } from "@/lib/seo";
+
+const title = "About CRISPPURE BEVERAGES | Packaged Drinking Water";
 const description =
-  "CRISPPURE BEVERAGES is a packaged drinking water manufacturer serving homes, offices, hospitality and retail.";
+  "Learn about CRISPPURE BEVERAGES, a packaged drinking water manufacturer focused on quality, hygienic bottling and reliable supply for retail and business.";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title,
+      description,
+      path: "/about",
+    }),
   component: AboutPage,
 });
 

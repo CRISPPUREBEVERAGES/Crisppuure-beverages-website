@@ -1,19 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaSection, PageHero, QualitySection, WhyChooseSection } from "@/components/site/Sections";
 
-const title = "Quality | CRISPPURE BEVERAGES";
+import { buildPageHead } from "@/lib/seo";
+
+const title = "Quality Process | CRISPPURE BEVERAGES Drinking Water";
 const description =
-  "Quality at every step: source, purification, checks, filling, sealing, packaging and distribution.";
+  "See how CRISPPURE BEVERAGES maintains quality at every step: water source, purification, quality checks, bottle filling, sealing, packaging and distribution.";
 
 export const Route = createFileRoute("/quality")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title,
+      description,
+      path: "/quality",
+    }),
   component: QualityPage,
 });
 

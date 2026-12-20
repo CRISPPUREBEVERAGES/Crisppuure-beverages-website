@@ -1,20 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContactSection, PageHero } from "@/components/site/Sections";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
+import { buildPageHead } from "@/lib/seo";
 
 const title = "Contact Us | CRISPPURE BEVERAGES";
 const description =
-  "Contact CRISPPURE BEVERAGES on +91 70550 86832 or wecare@crisppure.info for packaged drinking water enquiries.";
+  "Contact CRISPPURE BEVERAGES at +91 70550 86832 or wecare@crisppure.info for packaged drinking water orders, distributor partnerships and business enquiries.";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title,
+      description,
+      path: "/contact",
+    }),
   component: ContactPage,
 });
 

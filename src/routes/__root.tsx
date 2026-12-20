@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { organizationJsonLd } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -81,12 +82,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "title", content: "CRISPPURE BEVERAGES | Packaged Drinking Water" },
-      {
-        name: "description",
-        content:
-          "CRISPPURE BEVERAGES manufactures and supplies packaged drinking water in 1L, 500ml, 250ml and 200ml bottles.",
-      },
       { name: "author", content: "CRISPPURE BEVERAGES" },
       {
         name: "keywords",
@@ -95,7 +90,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:site_name", content: "CRISPPURE BEVERAGES" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
+      { "script:ld+json": organizationJsonLd },
     ],
     links: [
       {

@@ -13,19 +13,19 @@ import {
   WhyChooseSection,
 } from "@/components/site/Sections";
 
+import { buildPageHead } from "@/lib/seo";
+
 const title = "CRISPPURE BEVERAGES | Packaged Drinking Water";
 const description =
-  "CRISPPURE BEVERAGES manufactures and supplies packaged drinking water in 1L, 500ml, 250ml and 200ml bottles.";
+  "CRISPPURE BEVERAGES manufactures and supplies packaged drinking water in 1L, 500ml, 250ml and 200ml bottles for homes, offices, hospitality, events and retail.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title,
+      description,
+      path: "/",
+    }),
   component: Index,
 });
 

@@ -1,20 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DistributorSection, PageHero, WhoWeServeSection } from "@/components/site/Sections";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
+import { buildPageHead } from "@/lib/seo";
 
-const title = "Partner With CRISPPURE | Distributors";
+const title = "Distributors & Bulk Supply | CRISPPURE BEVERAGES";
 const description =
-  "Partner with CRISPPURE BEVERAGES to supply packaged drinking water to retail, hotels, offices and events.";
+  "Partner with CRISPPURE BEVERAGES for packaged drinking water distribution and bulk supply to retail stores, hotels, restaurants, offices, catering and events.";
 
 export const Route = createFileRoute("/distributors")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title,
+      description,
+      path: "/distributors",
+    }),
   component: DistributorsPage,
 });
 

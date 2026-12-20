@@ -1,19 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CtaSection, ManufacturingSection, PageHero, WhoWeServeSection } from "@/components/site/Sections";
+import {
+  CtaSection,
+  ManufacturingSection,
+  PageHero,
+  WhoWeServeSection,
+} from "@/components/site/Sections";
+import { buildPageHead } from "@/lib/seo";
 
-const title = "Manufacturing | CRISPPURE BEVERAGES";
+const title = "Manufacturing | CRISPPURE BEVERAGES Bottling Process";
 const description =
-  "Hygienic production, controlled bottling, quality monitoring and secure packaging at CRISPPURE BEVERAGES.";
+  "Discover CRISPPURE BEVERAGES modern manufacturing practices: hygienic production environment, controlled bottling, quality monitoring and secure packaging.";
 
 export const Route = createFileRoute("/manufacturing")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title,
+      description,
+      path: "/manufacturing",
+    }),
   component: ManufacturingPage,
 });
 

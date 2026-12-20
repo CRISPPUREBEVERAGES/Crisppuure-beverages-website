@@ -30,24 +30,26 @@ export function Footer() {
 
         {/* Quick Links Column */}
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Links</h3>
-          <ul className="mt-4 space-y-2.5">
-            {navLinks.map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className="text-sm text-navy-foreground/80 transition-colors hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Links</h2>
+          <nav aria-label="Footer navigation">
+            <ul className="mt-4 space-y-2.5">
+              {navLinks.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-sm text-navy-foreground/80 transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         {/* Products Column: 1L, 500ml, 250ml, 200ml */}
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Products</h3>
+          <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Products</h2>
           <ul className="mt-4 space-y-2.5">
             {products.map((p) => (
               <li key={p.slug}>
@@ -64,7 +66,7 @@ export function Footer() {
 
         {/* Contact Column */}
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Contact</h3>
+          <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Contact</h2>
           <ul className="mt-4 space-y-3">
             <li>
               <a

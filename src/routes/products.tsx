@@ -6,20 +6,19 @@ import {
   ProductsSection,
 } from "@/components/site/Sections";
 import { extendedProducts, products } from "@/lib/brand";
+import { buildPageHead } from "@/lib/seo";
 
-const title = "Our Products | CRISPPURE BEVERAGES";
+const title = "Products | CRISPPURE BEVERAGES Water Bottles & Jars";
 const description =
-  "CRISPPURE packaged drinking water in 1 Litre, 500ml, 250ml and 200ml bottles for every occasion.";
+  "Explore CRISPPURE packaged drinking water in 1L, 500ml, 250ml and 200ml bottles, plus 2L, 5L and 20L jar formats for homes, offices, events and hospitality.";
 
 export const Route = createFileRoute("/products")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title,
+      description,
+      path: "/products",
+    }),
   component: ProductsPage,
 });
 
@@ -32,10 +31,7 @@ function ProductsPage() {
         subtitle="Refreshing hydration for every occasion."
       />
       {/* 4 Main Standard Sizes */}
-      <ProductsSection
-        showHeading={false}
-        productList={products}
-      />
+      <ProductsSection showHeading={false} productList={products} />
       {/* Bulk & Dispenser Packaging */}
       <ProductsSection
         eyebrow="Commercial & Bulk Range"
